@@ -9,6 +9,15 @@ export class Seo {
   private doc = inject(DOCUMENT);
 
   setPage(pageTitle: string, description: string, keywords = '', indexable = true) {
+    const url = `https://solution4u.top${this.doc.location.pathname}`;
+    let canonical = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = this.doc.createElement('link');
+      canonical.rel = 'canonical';
+      this.doc.head.appendChild(canonical);
+    }
+    canonical.href = url;
+    this.meta.updateTag({ property: 'og:url', content: url });
     this.doc.getElementById('article-schema')?.remove();
     this.meta.updateTag({ name: 'robots', content: indexable ? 'index, follow' : 'noindex, follow' });
     this.meta.updateTag({ property: 'og:site_name', content: 'S4U' });

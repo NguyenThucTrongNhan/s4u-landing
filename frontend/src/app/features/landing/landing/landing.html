@@ -14,4 +14,13 @@
 <article class="card"><span class="tag">Đang hoàn thiện vận hành</span><h3>Document Platform</h3><p>Nền tảng quản lý tài liệu, workspace và khai thác nội dung bằng AI.</p><a routerLink="/products/document-platform">Tìm hiểu nền tảng →</a></article>
 </div></div></section>
 <section class="section"><div class="container"><h2 class="section-title">Từ trao đổi đến pilot</h2><ol><li>Trao đổi vấn đề và người sử dụng.</li><li>Demo luồng công việc phù hợp.</li><li>Thống nhất phạm vi, thời gian, chi phí và tiêu chí đánh giá.</li><li>Triển khai, hướng dẫn và đánh giá trước khi mở rộng.</li></ol><p>Phạm vi sản phẩm và điều kiện sử dụng được xác nhận trong từng pilot. Chưa mở đăng ký hoặc thanh toán tự động.</p></div></section>
+<section class="section"><div class="container">
+<h2 class="section-title">Góc nhìn công nghệ</h2>
+<p class="section-desc">Hướng dẫn thực tế về quy trình hồ sơ, quản lý tài liệu và AI có kiểm chứng.</p>
+<div class="services-grid">
+@for (article of articles | async; track article.slug) {
+  <article class="card"><span class="tag">{{ article.category }}</span><h3><a [routerLink]="['/articles', article.slug]">{{ article.title }}</a></h3><p>{{ article.excerpt }}</p><p>{{ article.author.name }} · {{ article.readTimeMin }} phút đọc</p></article>
+}
+</div><p><a routerLink="/articles">Xem tất cả bài viết →</a></p>
+</div></section>
 <section class="cta-section"><div class="container"><div class="cta-card"><h2>Bắt đầu từ một việc đang làm mất thời gian</h2><p>Chia sẻ nhu cầu quản lý vụ việc hoặc tài liệu. Không gửi hồ sơ khách hàng hay thông tin nhạy cảm.</p><a routerLink="/demo" class="btn btn-primary">Chuẩn bị yêu cầu demo</a></div></div></section>

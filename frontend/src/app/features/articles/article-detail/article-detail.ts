@@ -48,7 +48,7 @@ export class ArticleDetail implements OnInit {
       );
 
       // Related articles (same category, different slug)
-      this.articleService.getByCategory(data.category).subscribe((all) => {
+      this.articleService.getAll().subscribe((all) => {
         this.related.set(all.filter((a) => a.slug !== slug).slice(0, 3));
       });
     });

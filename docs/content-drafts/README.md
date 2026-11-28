@@ -1,3 +1,5 @@
 # Approved articles
 
 Author: Nguyễn Thúc Trọng Nhân. Owner approved all three drafts and instructed publication on 2026-10-25. Website source is frontend/src/app/core/services/article.service.ts; editorial notes and draft CTA labels are excluded from published content. Public CTAs select LawFirm for article 1 and Document Platform for articles 2 and 3. No customer endorsement, measured outcome or screenshots added.
+
+On 2026-11-28 the owner supplied the expanded November 11 drafts and explicitly requested publication to solution4u.top. The three existing article URLs are retained and their copy replaced with those drafts. Publication date is November 28. Draft notices and proposed CTA labels are excluded; the existing contextual demo CTA remains. The generic CSF filters reference is omitted in favor of the specific NIST glossary sources. NIST and OWASP references were checked during this update. No author credentials or customer examples were invented. The November 11 draft date is not used as a publication date.

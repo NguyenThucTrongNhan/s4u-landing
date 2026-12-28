@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './layouts/main-layout/main-layout';
-export const routes: Routes = [{path: '', component: MainLayout, children: [
+export const routes: Routes = [
+{path: 'ai-automation', data: {language: 'vi'}, loadComponent: () => import('./features/automation/automation').then(m => m.Automation)},
+{path: 'en/ai-automation', data: {language: 'en'}, loadComponent: () => import('./features/automation/automation').then(m => m.Automation)},
+{path: '', component: MainLayout, children: [
 {path: '', loadComponent: () => import('./features/landing/landing/landing').then(m => m.Landing)},
 {path: 'articles', loadComponent: () => import('./features/articles/articles/articles').then(m => m.Articles)},
 {path: 'articles/:slug', loadComponent: () => import('./features/articles/article-detail/article-detail').then(m => m.ArticleDetail)},

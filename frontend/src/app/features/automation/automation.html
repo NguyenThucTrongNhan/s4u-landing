@@ -1,0 +1,129 @@
+<div class="automation-page" [attr.lang]="language">
+  <a class="skip-link" [attr.href]="basePath + '#automation-main'">{{ language === 'en' ? 'Skip to main content' : 'Đến nội dung chính' }}</a>
+  <header class="automation-header">
+    <div class="container nav">
+      <a class="brand" routerLink="/" aria-label="Solution4U"><span>S<strong>4U</strong></span><span class="brand-name">Solution4U</span></a>
+      <nav [attr.aria-label]="language === 'en' ? 'Automation navigation' : 'Điều hướng tự động hóa'">
+        <button type="button" (click)="goTo(services)">{{ copy.servicesNav }}</button>
+        <button type="button" (click)="goTo(approach)">{{ copy.approachNav }}</button>
+        <button type="button" (click)="goTo(discovery)">{{ copy.contactNav }}</button>
+      </nav>
+      <div class="language-choices" aria-label="Language / Ngôn ngữ">
+        <a routerLink="/ai-automation" lang="vi" [attr.aria-current]="language === 'vi' ? 'page' : null">VI</a>
+        <a routerLink="/en/ai-automation" lang="en" [attr.aria-current]="language === 'en' ? 'page' : null">EN</a>
+      </div>
+    </div>
+  </header>
+  <main id="automation-main" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>{{ copy.headline }}</h1>
+          <p class="intro">{{ copy.intro }}</p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" (click)="goTo(discovery)">{{ copy.primary }}</button>
+            <button type="button" class="btn btn-outline" (click)="goTo(services)">{{ copy.secondary }}</button>
+          </div>
+          <p class="proof">{{ copy.proof }}</p>
+        </div>
+        <div class="reference">
+          <h2>{{ copy.workflowTitle }}</h2>
+          <ol class="workflow">
+            @for (step of copy.workflow; track step.title) {
+              <li><div><strong>{{ step.title }}</strong><span>{{ step.detail }}</span></div></li>
+            }
+          </ol>
+          <p class="note">{{ copy.workflowNote }}</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" #services tabindex="-1" id="services">
+      <div class="container">
+        <h2 class="section-title">{{ copy.servicesTitle }}</h2>
+        <p class="section-lead">{{ copy.servicesIntro }}</p>
+        <div class="service-grid">
+          @for (service of copy.services; track service.key) {
+            <article class="service">
+              <h3>{{ service.title }}</h3>
+              <p class="outcome">{{ service.outcome }}</p>
+              <h4>{{ copy.fitLabel }}</h4><p>{{ service.fit }}</p>
+              <h4>{{ copy.pilotLabel }}</h4><p>{{ service.pilot }}</p>
+              <div class="design">
+                <p class="design-label">{{ copy.designLabel }}</p>
+                <h4>{{ service.design }}</h4>
+                <ol class="steps">
+                  @for (step of service.steps; track step) { <li>{{ step }}</li> }
+                </ol>
+                <h4>{{ copy.safeguardsLabel }}</h4>
+                <ul>@for (guard of service.safeguards; track guard) { <li>{{ guard }}</li> }</ul>
+                <h4>{{ copy.evidenceLabel }}</h4>
+                <p class="note">{{ service.evidence }}</p>
+              </div>
+              <button type="button" class="btn btn-primary service-cta" (click)="chooseService(service.key, discovery)">{{ service.cta }}</button>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+    <section class="section approach" #approach tabindex="-1" id="approach">
+      <div class="container">
+        <h2 class="section-title">{{ copy.approachTitle }}</h2>
+        <p class="section-lead">{{ copy.approachIntro }}</p>
+        <ol class="phase-grid">
+          @for (phase of copy.phases; track phase.title) {
+            <li><h3>{{ phase.title }}</h3><p>{{ phase.detail }}</p></li>
+          }
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container faq">
+        <h2 class="section-title">{{ copy.faqTitle }}</h2>
+        @for (item of copy.faq; track item.question) {
+          <details><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details>
+        }
+      </div>
+    </section>
+    <section class="section contact" #discovery tabindex="-1" id="discovery">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">{{ copy.contactTitle }}</h2>
+          <p class="section-lead">{{ copy.contactIntro }}</p>
+          <p>{{ copy.fallback }}</p>
+          <a class="text-link email-address" [href]="'mailto:' + emailAddress">{{ emailAddress }}</a>
+        </div>
+        <form class="intake" #form="ngForm" (ngSubmit)="$event.preventDefault()">
+          <div class="field-grid">
+            <label>{{ copy.name }} * <input name="fullName" [(ngModel)]="fullName" required maxlength="100" autocomplete="name"></label>
+            <label>{{ copy.email }} * <input name="email" [(ngModel)]="email" required type="email" email maxlength="254" autocomplete="email"></label>
+          </div>
+          <label>{{ copy.company }} * <input name="company" [(ngModel)]="company" required maxlength="160" autocomplete="organization"></label>
+          <label>{{ copy.service }}
+            <select name="interest" [(ngModel)]="interest">
+              <option value="unsure">{{ copy.choose }}</option>
+              @for (service of copy.services; track service.key) { <option [value]="service.key">{{ service.option }}</option> }
+            </select>
+          </label>
+          <label>{{ copy.problem }} * <textarea name="problem" [(ngModel)]="problem" required maxlength="600" rows="4" [placeholder]="copy.problemHint"></textarea></label>
+          <label>{{ copy.volume }} <input name="volume" [(ngModel)]="volume" maxlength="160" [placeholder]="copy.volumeHint"></label>
+          <label class="consent"><input name="acknowledged" type="checkbox" [(ngModel)]="acknowledged" required><span>{{ copy.consent }}</span></label>
+          <p><a routerLink="/privacy-policy" class="text-link">{{ copy.privacy }}</a></p>
+          @if (form.valid && ready) {
+            <a [href]="mailto" class="btn btn-primary send">{{ copy.submit }}</a>
+          } @else {
+            <button class="btn btn-primary send" type="button" disabled>{{ copy.submit }}</button>
+            <p class="note" role="status">{{ copy.incomplete }}</p>
+          }
+          <p class="note">{{ copy.mailNote }}</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="automation-footer">
+    <div class="container footer-row">
+      <div><strong>Solution4U</strong><p>{{ copy.footer }}</p></div>
+      <a routerLink="/">{{ copy.home }}</a>
+      <a [href]="'mailto:' + emailAddress">{{ emailAddress }}</a>
+    </div>
+  </footer>
+</div>

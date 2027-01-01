@@ -33,11 +33,16 @@ export class ProductDetail implements OnInit {
       }
 
       this.product.set(item);
-      this.seo.setPage(
-        `${item.name} | S4U`,
-        item.summary,
-        `${item.category}, ai product, cloud product, saas`
-      );
+      const metadata = slug === 'lawfirm'
+        ? {
+            title: 'LawFirm – Phần mềm quản lý công ty luật | Solution4U',
+            description: 'Quản lý khách hàng, vụ việc, nhiệm vụ, thời hạn và tài liệu cho công ty luật. Đang tiếp nhận trao đổi demo và phạm vi pilot.',
+          }
+        : {
+            title: 'Document Platform – Quản lý tài liệu và AI | Solution4U',
+            description: 'Quản lý tài liệu theo workspace, phân quyền, tìm kiếm và đánh giá OCR, trích xuất AI. Đang kiểm chứng vận hành và bảo mật.',
+          };
+      this.seo.setProduct(item, metadata.title, metadata.description);
     });
     });
   }

@@ -1,15 +1,15 @@
 {
   "name": "frontend",
   "version": "0.0.0",
-  "scripts": {   
- 
+  "scripts": {
     "ng": "ng",
     "start": "ng serve --port 4224",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build:ssr": "ng build && ng run frontend:server",
-    "serve:ssr": "ng run frontend:serve-ssr"
+    "build:ssr": "npm run build",
+    "serve:ssr": "ng serve --configuration production",
+    "test:geo": "node --test scripts/geo-readiness.test.mjs"
   },
   "prettier": {
     "printWidth": 100,

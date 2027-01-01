@@ -17,7 +17,7 @@ export class Contact implements OnInit {
     this.seo.setPage(
       'Liên hệ và demo | S4U',
       'Trao đổi nhu cầu LawFirm và Document Platform qua email.',
-      'contact ai solutions, book demo, consulting inquiry'
+      '', true, '/demo'
     );
   }
 }

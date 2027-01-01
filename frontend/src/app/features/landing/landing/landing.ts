@@ -8,7 +8,7 @@ export class Landing implements OnInit {
   readonly articles = inject(ArticleService).getFeatured();
   private seo = inject(Seo);
   ngOnInit() {
-    this.seo.setPage('S4U | Giải pháp quản lý công việc và tài liệu', 'LawFirm và Document Platform: cùng doanh nghiệp xác định phạm vi demo và pilot cho công việc thực tế.');
+    this.seo.setPage('S4U | Giải pháp quản lý công việc và tài liệu', 'LawFirm và Document Platform: cùng doanh nghiệp xác định phạm vi demo và pilot cho công việc thực tế.', '', true, '/');
     this.seo.setOrganizationSchema();
   }
 }

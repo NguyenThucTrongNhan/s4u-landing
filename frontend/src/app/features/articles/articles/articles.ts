@@ -54,7 +54,7 @@ export class Articles implements OnInit {
     this.seo.setPage(
       'Bài viết | S4U',
       'Góc nhìn về quản lý vụ việc, tài liệu và ứng dụng AI có kiểm chứng.',
-      'quản lý vụ việc, deadline, tài liệu, phân quyền, AI, pilot'
+      'quản lý vụ việc, deadline, tài liệu, phân quyền, AI, pilot', true, '/articles'
     );
     this.articleService.getAll().subscribe((data) => this.all.set(data));
   }

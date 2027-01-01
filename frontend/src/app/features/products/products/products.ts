@@ -20,7 +20,7 @@ export class Products implements OnInit {
     this.seo.setPage(
       'Sản phẩm | S4U',
       'LawFirm và Document Platform: xem phạm vi và trao đổi pilot.',
-      'ai products, cloud products, saas solutions'
+      '', true, '/products'
     );
 
     this.productService

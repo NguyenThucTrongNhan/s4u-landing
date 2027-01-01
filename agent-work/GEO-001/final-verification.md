@@ -1,0 +1,19 @@
+# GEO-001 — Final verification (local)
+2027-01-01 ICT | Linux executor Node 24.24.0 / npm 11.21.3 | implementation 9bfc61263b9829ddfd762686e81e658ead577917
+Final independent review: PENDING; see review-result.md.
+| AC | Result | Evidence | Classification |
+|---|---|---|---|
+| AC-001 | PASS | npm run build: 11 prerendered static routes; 11 raw HTML assertions | AUTOMATED_VERIFIED |
+| AC-002 | PASS | 14-test suite: exact canonical sitemap set and robots | AUTOMATED_VERIFIED |
+| AC-003 | PASS (static artifacts), runtime PENDING | Unique titles/canonical/OG and noindex shell; unit tests compiled but Chrome missing | UNRESOLVED for navigation |
+| AC-004 | PASS (static artifacts), runtime PENDING | Organization/BlogPosting/SoftwareApplication JSON-LD; no invented prices/ratings | UNRESOLVED for navigation |
+| AC-005 | NOT RUN (hosted/browser) | Artifact CTA and config checks pass; Chrome runtime blocked; hosting smoke pending | UNRESOLVED |
+| AC-006 | PENDING at evidence write | Draft PR and branch verification will follow | UNRESOLVED |
+Commands: npm ci --no-audit --no-fund; npm run build; npm run test:geo; npx tsc --project tsconfig.spec.json --noEmit; CHROME_BIN=/usr/bin/chromium npm test -- --watch=false --browsers=ChromeHeadless.
+Final build and GEO suite executed after last source change: 14 pass, 0 fail. Karma compiled but cannot launch Chrome executable; browser smoke not run. No fix-result.md for independent findings (no independent review performed).
+## Human preparation
+1. On authorized preview only, request each sitemap URL with curl without JS and inspect status 200, content and canonical/OG to production domain. Confirm robots/sitemap HTTP content types and no placeholder domain.
+2. Check unknown nested article/product and random route returns HTTP 404 with noindex; check retired aliases redirect to /demo.
+3. Click LawFirm and Document Platform demo CTAs on desktop/mobile; correct topic selected, no hydration error, no claim of delivery; no email send needed. Navigate between articles/products/unknown and check head schema updates.
+4. Validate structured data with external validator; no claim of rich-result eligibility. Search index measurement separate.
+Human decision: PENDING. Status: draft implementation, verification partially complete; independent review and CI/hosted checks pending. No merge or production deployment authorized.

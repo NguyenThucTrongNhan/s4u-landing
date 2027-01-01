@@ -21,7 +21,7 @@ export class Seo {
     canonical.href = url;
     if (!indexable) canonical.remove();
     if (indexable) this.meta.updateTag({ property: 'og:url', content: url });
-    else this.meta.removeTag('property=og:url');
+    else this.meta.removeTag('property="og:url"');
     for (const id of ['article-schema', 'product-schema', 'org-schema']) {
       this.doc.getElementById(id)?.remove();
     }

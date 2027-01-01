@@ -39,6 +39,7 @@ describe('Route metadata', () => {
     expect(doc.getElementById('product-schema')).toBeNull();
     seo.setPage('Missing', 'Missing page', '', false);
     expect(doc.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(doc.querySelector('meta[property="og:url"]')).toBeNull();
     expect(doc.getElementById('article-schema')).toBeNull();
     seo.setPage('Contact', 'Demo request', '', true, '/demo/');
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://solution4u.top/demo');

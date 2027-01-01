@@ -5,3 +5,6 @@ Implementer self-check: source inspection, remote diff paths, Git blob identity,
 - F-002 (P1, AC-005): Hosted URL mapping (including directory index/cleanUrls, HTTP 404, legacy redirects), hydration and demo query preselection need real preview verification. Open pending hosted acceptance.
 - F-003 (P2, AC-003/004): No search-provider indexation or rich-result eligibility check; not a claim of GEO ranking. Out of scope for this slice; real indexation follow-up.
 Gate: PENDING. Do not merge or declare ready for human acceptance until technical and independent review gates are satisfied.
+
+## CI cycle 1 (2027-01-01)
+F-004 (P1): Browser selector exception on invalid page identified by GitHub CI run 53102833139; see fix-result.md. Fix implemented; re-run and independent review pending.

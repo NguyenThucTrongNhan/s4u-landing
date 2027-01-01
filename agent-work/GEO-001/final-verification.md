@@ -17,3 +17,6 @@ Final build and GEO suite executed after last source change: 14 pass, 0 fail. Ka
 3. Click LawFirm and Document Platform demo CTAs on desktop/mobile; correct topic selected, no hydration error, no claim of delivery; no email send needed. Navigate between articles/products/unknown and check head schema updates.
 4. Validate structured data with external validator; no claim of rich-result eligibility. Search index measurement separate.
 Human decision: PENDING. Status: draft implementation, verification partially complete; independent review and CI/hosted checks pending. No merge or production deployment authorized.
+
+## CI cycle 1 and local re-verification
+Run 53102833139 exposed F-004: invalid CSS selector for og:url cleanup. Fix committed with explicit regression assertion. Final local build / GEO 14/14 / spec TypeScript all PASS again. See fix-result.md. Final GitHub browser test and independent review still pending.

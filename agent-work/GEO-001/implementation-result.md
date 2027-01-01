@@ -20,3 +20,6 @@ Base main: 617334db70137cd7c06bb8309b3aaa17294d92e3. Tested implementation commi
 - Git blob identity: 130 unchanged and 20 modified frontend files compared against remote commit tree; no mismatch.
 ## Limits
 No hosted HTTP/preview check, Vercel platform behavior, real indexation, ranking, lead delivery or actual browser hydration verified. Existing article content and product facts untouched. No merge/production deployment.
+
+## Browser E2E extension (2027-01-01 ICT)
+Added pinned playwright-core 1.57.0 and npm run test:geo:browser in PR-only CI after existing tests. Serves production dist/frontend/browser via ephemeral loopback origin; blocks unrelated network requests. Five tests hold JS to see raw prerendered heading/canonical, release JS and check hydration node reuse, direct demo topic selection for both products, client-side product CTA routing, demo canonical and stale product schema cleanup, valid mailto recipient/subject/body and unsupported topic fallback. The test never sends email. Local build, 14 artifact checks and TypeScript passed; Chrome executable unavailable locally, so browser execution is delegated to CI. Local server does NOT emulate Vercel routing.

@@ -20,3 +20,6 @@ Human decision: PENDING. Status: draft implementation, verification partially co
 
 ## CI cycle 1 and local re-verification
 Run 53102833139 exposed F-004: invalid CSS selector for og:url cleanup. Fix committed with explicit regression assertion. Final local build / GEO 14/14 / spec TypeScript all PASS again. See fix-result.md. Final GitHub browser test and independent review still pending.
+
+## Browser verification extension (2027-01-01 ICT)
+Local production build PASS (11 prerendered routes), artifact test PASS 14/14, spec TypeScript PASS. New browser suite syntax check PASS; actual Chrome E2E execution pending GitHub Actions (local executable unavailable). Prior CI run 53103120126 passed 5 Karma tests. New CI and independent re-review results will be recorded in the exact-head PR conversation, which supersedes this provisional status. Hosted preview verification separately BLOCKED by authentication (prior observed redirect to Vercel login); no hosted status, redirect or real indexing claim. Draft PR; no merge/production deployment. Human acceptance pending.

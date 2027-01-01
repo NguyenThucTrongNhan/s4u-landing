@@ -44,7 +44,8 @@ export class ArticleDetail implements OnInit {
         s?.metaDescription ?? data.excerpt,
         data.author.name,
         data.publishedAt,
-        data.slug
+        data.slug,
+        data.title
       );
 
       // Related articles (same category, different slug)

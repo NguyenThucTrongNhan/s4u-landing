@@ -1,6 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
+import { SITE } from '../config/site';
+import { Product } from '../models/product.model';
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -8,8 +10,8 @@ export class Seo {
   private meta = inject(Meta);
   private doc = inject(DOCUMENT);
 
-  setPage(pageTitle: string, description: string, keywords = '', indexable = true) {
-    const url = `https://solution4u.top${this.doc.location.pathname}`;
+  setPage(pageTitle: string, description: string, keywords = '', indexable = true, path = this.doc.location.pathname) {
+    const url = `${SITE.origin}${path.replace(/\/+$/, '') || '/'}`;
     let canonical = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = this.doc.createElement('link');
@@ -17,10 +19,14 @@ export class Seo {
       this.doc.head.appendChild(canonical);
     }
     canonical.href = url;
-    this.meta.updateTag({ property: 'og:url', content: url });
-    this.doc.getElementById('article-schema')?.remove();
+    if (!indexable) canonical.remove();
+    if (indexable) this.meta.updateTag({ property: 'og:url', content: url });
+    else this.meta.removeTag('property="og:url"');
+    for (const id of ['article-schema', 'product-schema', 'org-schema']) {
+      this.doc.getElementById(id)?.remove();
+    }
     this.meta.updateTag({ name: 'robots', content: indexable ? 'index, follow' : 'noindex, follow' });
-    this.meta.updateTag({ property: 'og:site_name', content: 'S4U' });
+    this.meta.updateTag({ property: 'og:site_name', content: 'S4U · Solution4U' });
     this.title.setTitle(pageTitle);
 
     this.meta.updateTag({ name: 'description', content: description });
@@ -41,22 +47,27 @@ export class Seo {
     this.meta.updateTag({ name: 'twitter:description', content: description });
   }
 
-  setArticle(headline: string, description: string, author: string, datePublished: string, slug: string) {
-    this.setPage(headline, description);
+  setArticle(headline: string, description: string, author: string, datePublished: string, slug: string, visibleHeadline = headline) {
+    const path = `/articles/${slug}`;
+    this.setPage(headline, description, '', true, path);
     this.meta.updateTag({ property: 'og:type', content: 'article' });
 
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline,
+      headline: visibleHeadline,
       description,
       author: { '@type': 'Person', name: author },
       datePublished,
-      url: `${this.doc.location.origin}/articles/${slug}`,
+      url: `${SITE.origin}${path}`,
+      mainEntityOfPage: `${SITE.origin}${path}`,
+      inLanguage: 'vi',
       publisher: {
         '@type': 'Organization',
+        '@id': `${SITE.origin}/#organization`,
         name: 'S4U',
-        url: this.doc.location.origin,
+        alternateName: 'Solution4U',
+        url: `${SITE.origin}/`,
       },
     };
     this.injectJsonLd('article-schema', schema);
@@ -66,17 +77,41 @@ export class Seo {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${SITE.origin}/#organization`,
       name: 'S4U',
-      url: this.doc.location.origin,
+      alternateName: 'Solution4U',
+      url: `${SITE.origin}/`,
       description: 'Giải pháp quản lý công việc và tài liệu.',
 
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'nhan.nguyen@solution4u.top',
+        email: SITE.email,
         contactType: 'customer support',
       },
     };
     this.injectJsonLd('org-schema', schema);
+  }
+
+  setProduct(product: Product, pageTitle: string, description: string) {
+    const path = `/products/${product.slug}`;
+    this.setPage(pageTitle, description, '', true, path);
+    this.injectJsonLd('product-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: product.name,
+      description: product.summary,
+      url: `${SITE.origin}${path}`,
+      applicationCategory: 'BusinessApplication',
+      featureList: product.features,
+      inLanguage: 'vi',
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${SITE.origin}/#organization`,
+        name: 'S4U',
+        alternateName: 'Solution4U',
+        url: `${SITE.origin}/`,
+      },
+    });
   }
 
   private injectJsonLd(id: string, schema: object) {
